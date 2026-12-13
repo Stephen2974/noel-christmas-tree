@@ -19,6 +19,10 @@ const paths = {
   save: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
   sparkle: '<path d="M10 3q1 9 8 10-7 1-8 9-1-8-8-9 7-1 8-10ZM19 2v6m-3-3h6"/>',
   heart: '<path d="M12 20C-2 12 3 1 9 5q2 1 3 3 1-2 3-3c6-4 12 7-3 15Z"/>',
+  replay:
+    '<path d="M4 9a8.2 8.2 0 1 1 .2 6M4 3v6h6"/><path fill="currentColor" stroke="none" d="m10 8 6 4-6 4Z"/>',
+  galaxy:
+    '<path d="M2 14c-1-7 10-12 15-8 3.7 3 1.4 8.5-3.3 9.6M22 10c1 7-10 12-15 8-3.7-3-1.4-8.5 3.3-9.6"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><path d="M20 1v4m-2-2h4M4 19v3m-1.5-1.5h3"/>',
 }
 export type Icon = keyof typeof paths
 export const icon = (name: Icon) =>

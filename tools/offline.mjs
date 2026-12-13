@@ -38,7 +38,8 @@ for (const file of await readdir('public', { recursive: true })) {
 for (const [path, uri] of Object.entries(media)) {
   if (css.includes(path)) {
     css = css.replaceAll(path, uri)
-    if (path === '/art/bg.webp' || path === '/art/mobile.webp') delete media[path]
+    if (['/art/bg.webp', '/art/mobile.webp', '/art/lake.webp', '/art/lakephone.webp'].includes(path))
+      delete media[path]
   }
 }
 const notice = await readFile('public/credits.txt', 'utf8')

@@ -3,6 +3,7 @@ import { asset } from './files.ts'
 import './player.css'
 
 const tracks = [
+  { name: 'Starlight', file: 'starlight', seconds: 56 },
   { name: 'Silent Night', file: 'silent-night', seconds: 73 },
   { name: 'O Christmas Tree', file: 'o-christmas-tree', seconds: 87 },
   { name: 'We Wish You a Merry Christmas', file: 'we-wish-you', seconds: 72 },
@@ -54,7 +55,7 @@ export function setupPlayer() {
         </svg>
       </span>
       <span class="meta">
-        <span class="player-label">Jukebox ${icon('up')}${bars}</span>
+        <span class="player-label">Jukebox ${icon('up')}${bars}<span class="quiet-indicator" aria-hidden="true">${icon('mute')}</span></span>
         <span class="title-window"><span class="song-title" lang="en">${tracks[0].name}</span></span>
       </span>
     </button>
@@ -111,6 +112,7 @@ export function setupPlayer() {
   }
   const changeVolume = () => {
     const level = audio.muted ? 0 : Number(volume.value) / 100
+    host.classList.toggle('quiet', level === 0)
     if (gain && context) gain.gain.setTargetAtTime(level, context.currentTime, 0.016)
     else audio.volume = level
     mute.innerHTML = icon(level === 0 ? 'mute' : 'volume')
@@ -148,9 +150,13 @@ export function setupPlayer() {
     try {
       await audio.play()
     } catch {
-      if (token === intent) notify('这首歌暂时无法播放，请重试或切换下一首')
+      if (token !== intent) return
+      if (!host.closest('[inert]')) notify('这首歌暂时无法播放，请重试或切换下一首')
+      state()
+      return false
     }
     state()
+    return true
   }
   const playOrPause = () => {
     if (audio.paused) void play()
@@ -207,6 +213,16 @@ export function setupPlayer() {
   changeVolume()
   return {
     close: () => expand(false),
+    audio,
+    starlight: () => {
+      if (current !== 0 || audio.error) select(0)
+      else audio.currentTime = 0
+      return play()
+    },
+    resume: () => play(),
+    toggle: playOrPause,
+    mute: () => mute.click(),
+    quiet: () => audio.muted || volume.value === '0',
     waltz: () => {
       const index = tracks.findIndex((t) => t.file === 'noel-waltz')
       if (current === index) playOrPause()

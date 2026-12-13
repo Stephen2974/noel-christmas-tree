@@ -1,8 +1,35 @@
 # Noël 的美术素材与提示词
 
-站点使用内置 ImageGen 生成了七组插画及纹理。下列文件路径均相对于本目录，列出网页实际使用的 WebP 文件与对应的完整提示词。竖屏背景以第一幅横屏雪景为参考。保留透明度的松枝、装饰球与礼盒使用图集，纪念品和明信片按画面分别裁切并编码。编号与 [纪念品配置](src/keepsakes.ts) 对应。
+站点使用内置 ImageGen 生成了十组插画及纹理。下列路径均相对于本目录，列出网页实际使用的 WebP 文件与完整提示词。竖屏冰湖和雪夜村庄分别以各自的横屏图为参考。鹿群、松枝、装饰球与礼盒使用保留透明度的图集，纪念品和明信片按画面分别裁切并编码。编号与 [纪念品配置](src/keepsakes.ts) 对应。
 
-树的形状由 [三维模型](src/scene/model.ts) 程序化生成。玻璃球、立体金星、灯串、雪花、唱片、开盒动画与 [树形标识](public/tree.svg) 均由代码绘制。
+星光树、银河、彗星、冰晶、烟花与冰面的光影由[序幕粒子系统](src/cinema)实时绘制。礼物树的形状由[三维模型](src/scene/model.ts)程序化生成。玻璃球、立体金星、灯串、雪花、唱片、开盒动画与[树形标识](public/tree.svg)均由代码绘制。
+
+## 星光序幕 · 极光冰湖
+
+- [`public/art/lake.webp`](public/art/lake.webp)
+
+```text
+Use case: stylized-concept, ultra-wide horizontal 16:9 background art plate for a romantic, expensive cinematic animated scene. A dreamy, almost photographic alpine valley in the middle of a deep winter night under the magic of the aurora borealis. Stand on the frozen blue ice in the middle of the lake, looking straight out across to a far shore. The horizon is very low, exactly 71% down the frame. The bottom 29% of this composition is a perfectly flat and dark indigo icy lake in the foreground, glassy, with delicate horizontal frosty streaks, hints of reflections of teal light and scattered fine snow dust. No objects on foreground ice. It must be flat and unobstructed for CGI subjects later.
+Only in the band between 53 and 72% of frame height: layered majestic jagged northern snow peaks rise on either side, absolutely tiny and low toward the center with a little bit of midnight blue atmospheric mist. A beautiful uneven dark, very finely detailed conifer forest with individual pointed tops and silhouettes of pine trees runs along the edges of the ice, on the distant shore. Slightly closer and taller snowy evergreen pines on far left and far right, diminishing toward the central vanishing point. No houses or civilization. No light sources in foreground.
+Upper 2/3 is all sky: rich ink navy to soft ultramarine blue with a magnificent elegant translucent ribbon of northern lights draped on a diagonal in from the upper right, very delicate vertical pleated sweeping curtains of turquoise and mint green with a hint of violet, against a midnight star field, faint diffuse wisps of the Milky Way on the upper left. A very fine sprinkling of tiny realistic dim stars, no bright stars. Restrained exposure, enchanting north pole atmosphere, atmospheric perspective, deep midnight shadows. The center third must stay very dark navy and empty so that a CG glittering object can be put in later. Keep the moon OFF canvas, no sun, no objects, no deer, no people, no Christmas tree in center, no standalone tree, no light beams, no text, no letters, no marks, no title, no design elements. Wide establishing shot, beautifully graded, painterly realism.
+```
+
+## 星光序幕 · 冰湖竖屏
+
+- [`public/art/lakephone.webp`](public/art/lakephone.webp)
+
+```text
+Use case: compositing. Reframe this background image into a vertical 9:16 portrait phone wallpaper. Preserve the exact atmosphere, dark value range, deep indigo blue color grading, exquisite painted almost photographic realism, and detailed silhouettes of the pine forest on BOTH sides. A new vertical composition, no stretching. The icy lake horizon crosses at exactly 75 percent from the top of the image. The lower 25% is a flat dark frozen lake with delicate horizontal ice striations and very faint teal reflection. The horizon between the pine trees should dip very low at the center, well below 2/3 down. A slightly closer pine forest on left and right edges. The top three quarters are dominated by a very dark starry night sky; a faint distant cloudy Milky Way higher on the left and a silky turquoise green aurora dancing off to the right, plenty of dark empty sky. The middle 50 percent must remain very dark blue and very empty to accommodate VFX. Like the reference, no deer, no people, no bright moon, no glow on the lake's center, no objects or text, no tree in the middle. Portrait composition, edge to edge.
+```
+
+## 星光序幕 · 鹿群图集
+
+- [`public/art/deer.webp`](public/art/deer.webp)
+
+```text
+Use case: stylized concept. Asset type: transparent cut-out atlas, two separate sprites for an elegant animated 3D winter night fable. True alpha - fully transparent background. Wide horizontal composition 3:2. EXACTLY TWO SEPARATE FULL-BODY SILVER WHITE REINDEER, a majestic stag with tall ornate branching antlers on the LEFT half, a graceful slender hind without antlers with her head bowed sniffing the snowy ground on the RIGHT half. No contact or overlap between them, wide transparent vertical gutter in the middle. Stag on left facing right in perfect side profile, has one foreleg lifted lightly, head tilted up gazing at the heavens, long natural curved multi-branch antlers. Hind on right in profile facing LEFT, peaceful, neck arched down so nose almost touches her hooves. Both animals visible from hooves to antler tips, generous transparent padding. Realistic elegant animal proportions, delicate believable legs, sculpted photographic white fur touched with sparkling silver ice flecks. Dreamy, enchanted, ethereal animal spirits with luminous ivory white fur, pale glacial blue shading and cold white rim light, tips of the antlers like warm starlight. Beautiful sophisticated naturalistic digital art, high contrast, simple enough to read at small size on a dark background. They should be isolated cleanly with no external glow except tiny sparkle points on their fur, absolutely NO ground, NO fog or base, NO shadow, NO scenery or third deer, no oval or border, no type. No cartoon style, no ornaments on the deer, no red noses.
+```
+
 
 ## 雪夜横屏全景
 

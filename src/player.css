@@ -127,8 +127,17 @@
   height: 0.88rem;
   transition: rotate 0.32s;
 }
-.expanded .player-label svg {
+.expanded .player-label > svg {
   rotate: 180deg;
+}
+.quiet-indicator,
+.quiet .player-label .bars,
+.quiet .player-label > svg {
+  display: none;
+}
+.quiet .quiet-indicator,
+.quiet .quiet-indicator svg {
+  display: flex;
 }
 .title-window {
   overflow: hidden;
@@ -201,6 +210,8 @@
   background-color: #07122dd6;
   overflow: auto;
   border-radius: 1.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: #ffdfa262 transparent;
   max-height: calc(100dvh - 10rem);
   box-shadow: 0 9px 30px #040c275e;
   animation: open-list 0.32s cubic-bezier(0.26, 0.7, 0.34, 1);
@@ -306,7 +317,7 @@
   animation-duration: 0.58s;
 }
 .playing .selected .bars,
-.playing .player-label .bars {
+.playing:not(.quiet) .player-label .bars {
   display: flex;
 }
 .playing .selected .song-mark svg {
@@ -329,6 +340,26 @@
 }
 .volume-line {
   gap: 0.9rem;
+}
+@media (max-height: 610px) {
+  .playlist {
+    padding: 0.68rem 1rem 0.42rem;
+    max-height: calc(100dvh - 8.9rem);
+  }
+  .song {
+    min-height: 2.26rem;
+    padding: 0.18rem 0;
+  }
+  .song-text {
+    font-size: 1.06rem;
+  }
+  .playlist-top,
+  .tracks {
+    padding-block: 0.22rem;
+  }
+  .seek-line {
+    padding-top: 0.34rem;
+  }
 }
 .mute {
   width: 2rem;
@@ -431,7 +462,7 @@
   .player-label svg {
     width: 0.8rem;
   }
-  .playing .player-label svg {
+  .playing .player-label > svg {
     display: none;
   }
   .toggle {

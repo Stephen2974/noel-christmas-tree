@@ -8,6 +8,7 @@ import { atPoint, itemOf, pickTargets, STAR } from './scene/pick.ts'
 import type { TreeRenderer } from './scene/webgl.ts'
 import { winter } from './weather.ts'
 import { setupGifts } from './presents.ts'
+import { setupFilm } from './cinema/film.ts'
 
 mountIcons()
 const host = document.querySelector<HTMLElement>('#night')!
@@ -19,6 +20,9 @@ const rotate = button('rotate'),
   full = button('full')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const player = setupPlayer()
+const checkCanvas =
+  import.meta.env.DEV && new URLSearchParams(location.search).get('renderer') === 'canvas'
+const film = setupFilm(player, checkCanvas)
 const weather = winter(document.querySelector<HTMLCanvasElement>('#weather')!)
 const tree = growTree()
 const spin = new Spin()
@@ -250,9 +254,13 @@ function render(timestamp: number) {
   const elapsed = timestamp - previous
   if (elapsed < (modal.open ? 55 : spin.dragging ? 8 : 15) && !needsUpdate) return
   if (document.hidden) return
+  if (film.covered() && !needsUpdate && oldAngle !== Infinity) {
+    previous = timestamp
+    return
+  }
   previous = timestamp
   const dt = Math.min(elapsed / 1000, 0.08)
-  if (!modal.open) spin.step(dt, reduced)
+  if (!modal.open && !film.active()) spin.step(dt, reduced)
   markLocation(timestamp < highlightUntil && spin.destination === null ? highlight : -1)
   const light = focus !== -1 ? focus : timestamp < highlightUntil ? highlight : -1
   if (reduced && !needsUpdate && oldAngle === spin.angle && lastFocus === light) return
@@ -270,8 +278,6 @@ function render(timestamp: number) {
   weather.draw(dt, seconds, snowing, reduced)
 }
 async function start() {
-  const checkCanvas =
-    import.meta.env.DEV && new URLSearchParams(location.search).get('renderer') === 'canvas'
   const gl = checkCanvas
     ? null
     : canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' })

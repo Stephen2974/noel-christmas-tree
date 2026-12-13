@@ -17,8 +17,13 @@ assert.doesNotMatch(script, /\bimport\s*\(/)
 assert.doesNotMatch(header, /(?:src|href)\s*=\s*"(?!data:)|url\(['"]?(?!data:)[a-zA-Z0-9/]/)
 assert.match(header, /data:font\/woff2/)
 assert.match(header, /<canvas id="tree"/)
+assert.match(header, /<canvas id="constellation"/)
+assert.match(header, /id="film-time"/)
 assert.match(header, /id="jukebox"/)
 const packed = JSON.parse(source.slice('window.noelAssets='.length, source.indexOf(';\n')))
+assert.ok(packed['/music/starlight.mp3']?.startsWith('data:audio/mpeg;'))
+assert.ok(packed['/art/deer.webp']?.startsWith('data:image/webp;'))
+assert.equal(packed['/art/lake.webp'], undefined)
 let count = 0
 for (const filename of await readdir('public', { recursive: true })) {
   const name = '/' + filename.replaceAll('\\', '/')
@@ -32,7 +37,7 @@ for (const filename of await readdir('public', { recursive: true })) {
   }
   count++
 }
-assert.equal(count, 29)
+assert.equal(count, 33)
 console.log(
   'Verified inline script syntax, fonts, and all ' + count + ' images and tracks in the offline file.',
 )

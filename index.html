@@ -4,8 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#061332" />
-    <meta name="description" content="转动这棵圣诞树，听一首八音盒的歌，拆开为你藏在灯光里的冬日礼物。" />
+    <meta name="description" content="在冰湖上点亮一棵会化作银河的圣诞树，听一首八音盒的歌，拆开为你藏在星光里的 12 份冬日礼物。" />
     <link rel="icon" href="/tree.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/art/lake.webp" media="(min-aspect-ratio: 9/10)" />
+    <link rel="preload" as="image" href="/art/lakephone.webp" media="(max-aspect-ratio: 9/10)" />
     <link rel="preload" as="image" href="/art/bg.webp" media="(min-aspect-ratio: 28/25)" />
     <link rel="preload" as="image" href="/art/mobile.webp" media="(max-aspect-ratio: 28/25)" />
     <link rel="preload" as="image" href="/art/bough.webp" />
@@ -15,46 +17,77 @@
   </head>
   <body>
     <main id="night">
-      <div class="landscape"></div>
-      <div class="sky" aria-hidden="true">
-        <span class="meteor m1"></span>
-        <span class="meteor m2"></span>
-        <span class="meteor m3"></span>
-      </div>
-      <div class="pool"></div>
-      <div class="greeting">
-        <h1 lang="en"><span>Merry</span> <span>Christmas</span></h1>
-        <i class="twinkle tw-a"></i><i class="twinkle tw-b"></i><i class="twinkle tw-c"></i>
-        <p>岁岁落雪，岁岁有你</p>
-        <svg viewBox="0 0 230 28" class="flourish" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
-            <path d="M4 16Q26 11 52 15T93 14Q102 11 99 15Q94 20 78 16Q63 11 69 11Q77 11 96 15L104 15M126 15Q140 14 149 11T147 16Q134 20 131 15Q129 12 136 14T178 15T226 16" />
-            <path d="M115 21C111 16 105 13 109 10C111 8 114 10 115 13C117 8 125 8 121 14Q119 17 115 21Z" fill="currentColor"/>
-          </g>
-        </svg>
-      </div>
-      <canvas id="tree" aria-hidden="true"></canvas>
-      <canvas id="weather" aria-hidden="true"></canvas>
-      <div id="hit-area" role="group" tabindex="0" aria-label="可旋转的圣诞树。按左右键旋转，按回车打开前方礼物，也可以用 Tab 选择礼物。"></div>
-      <header>
-        <div class="brand" aria-label="Noël">
-          <img src="/tree.svg" alt="" /><span lang="fr">Noël</span>
+      <section id="overture" class="waiting" aria-label="星光序幕">
+        <div class="hinterland" aria-hidden="true"></div>
+        <div class="herd" aria-hidden="true">
+          <span class="stag"></span><span class="hind"></span><span class="fawn"></span>
         </div>
-        <button id="collection" class="glass collection">
-          <i data-icon="gift"></i><span><span class="prefix">我的</span>礼物</span><span class="divider"></span><span class="counter"><b>0</b><span>/</span>12</span>
-        </button>
-      </header>
-      <div class="hint" aria-hidden="true">
-        <i data-icon="turn"></i><span>拖动旋转</span><em></em><span>轻点光球或礼盒</span>
+        <canvas id="constellation" aria-hidden="true"></canvas>
+        <div class="cover-type">
+          <h1 lang="en">Merry Christmas</h1>
+          <p><i></i>岁岁落雪，岁岁有你<i></i></p>
+          <button id="begin"><span data-icon="play"></span>点亮圣诞树</button>
+        </div>
+        <div class="film-top">
+          <div class="brand"><img src="/tree.svg" alt=""/><span lang="fr">Noël</span></div>
+          <div class="film-actions">
+            <button class="round glass" id="audio-switch" aria-label="关闭声音" data-icon="volume"></button>
+            <button class="glass" id="skip">直接看树</button>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="play-film" class="round glass" aria-label="暂停序幕" data-icon="pause"></button>
+          <input type="range" min="0" max="24" step="0.01" value="0" aria-label="序幕进度" id="film-time" class="range"/>
+        </div>
+        <div class="explore-note"><i data-icon="turn"></i>拖动旋转星河，轻点唤出星光</div>
+        <div class="loading-note" role="status"></div>
+      </section>
+      <div id="world" inert>
+        <div class="landscape"></div>
+        <div class="sky" aria-hidden="true">
+          <span class="meteor m1"></span>
+          <span class="meteor m2"></span>
+          <span class="meteor m3"></span>
+        </div>
+        <div class="pool"></div>
+        <div class="greeting">
+          <h1 lang="en"><span>Merry</span> <span>Christmas</span></h1>
+          <i class="twinkle tw-a"></i><i class="twinkle tw-b"></i><i class="twinkle tw-c"></i>
+          <p>岁岁落雪，岁岁有你</p>
+          <svg viewBox="0 0 230 28" class="flourish" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+              <path d="M4 16Q26 11 52 15T93 14Q102 11 99 15Q94 20 78 16Q63 11 69 11Q77 11 96 15L104 15M126 15Q140 14 149 11T147 16Q134 20 131 15Q129 12 136 14T178 15T226 16" />
+              <path d="M115 21C111 16 105 13 109 10C111 8 114 10 115 13C117 8 125 8 121 14Q119 17 115 21Z" fill="currentColor"/>
+            </g>
+          </svg>
+        </div>
+        <canvas id="tree" aria-hidden="true"></canvas>
+        <canvas id="weather" aria-hidden="true"></canvas>
+        <div id="hit-area" role="group" tabindex="0" aria-label="可旋转的圣诞树。按左右键旋转，按回车打开前方礼物，也可以用 Tab 选择礼物。"></div>
+        <header>
+          <button id="replay" class="brand" aria-label="重播星光序幕" title="重播星光序幕">
+            <img src="/tree.svg" alt="" /><span lang="fr">Noël</span>
+            <i data-icon="replay"></i>
+          </button>
+          <div class="header-actions">
+            <button id="galaxy" class="glass" aria-label="化作星河" title="化作星河"><i data-icon="galaxy"></i><span>化作星河</span></button>
+            <button id="collection" class="glass collection">
+              <i data-icon="gift"></i><span class="mine-label"><span class="prefix">我的</span>礼物</span><span class="divider"></span><span class="counter"><b>0</b><span>/</span>12</span>
+            </button>
+          </div>
+        </header>
+        <div class="hint" aria-hidden="true">
+          <i data-icon="turn"></i><span>拖动旋转</span><em></em><span>轻点光球或礼盒</span>
+        </div>
+        <section id="jukebox" aria-label="Jukebox 音乐盒"></section>
+        <div class="tools" role="group" aria-label="场景控制">
+          <button id="rotate" class="glass round" data-icon="orbit" aria-pressed="false" aria-label="自动旋转"></button>
+          <button id="snow" class="glass round" data-icon="snow" aria-pressed="true" aria-label="关闭飘雪"></button>
+          <button id="full" class="glass round" data-icon="expand" aria-label="全屏"></button>
+        </div>
+        <div id="toast" class="glass" role="status"></div>
+        <dialog id="overlay" aria-labelledby="dialog-title"></dialog>
       </div>
-      <section id="jukebox" aria-label="Jukebox 音乐盒"></section>
-      <div class="tools" role="group" aria-label="场景控制">
-        <button id="rotate" class="glass round" data-icon="orbit" aria-pressed="false" aria-label="自动旋转"></button>
-        <button id="snow" class="glass round" data-icon="snow" aria-pressed="true" aria-label="关闭飘雪"></button>
-        <button id="full" class="glass round" data-icon="expand" aria-label="全屏"></button>
-      </div>
-      <div id="toast" class="glass" role="status"></div>
-      <dialog id="overlay" aria-labelledby="dialog-title"></dialog>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
