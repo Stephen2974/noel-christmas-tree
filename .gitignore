@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.sites-runtime/
+*.log
+*.local
+.vite/
+.DS_Store
+__pycache__/
+outputs/
+.openai/
+.env
+.env.*

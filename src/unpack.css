@@ -1,0 +1,190 @@
+.unbox {
+  position: absolute;
+  display: block;
+  font-size: clamp(74px, 14.4vh, 132px);
+  width: 1em;
+  height: 0.83em;
+  perspective: 5.8em;
+  z-index: 2;
+  pointer-events: none;
+  animation: opened 1.12s both;
+}
+.wrapping,
+.carton,
+.lid,
+.wrapping i {
+  position: absolute;
+  display: block;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.wrapping {
+  transform: rotateX(-18deg) rotateY(-26deg);
+  animation: anticipate 0.43s both;
+}
+.carton,
+.lid {
+  --half: 0.5em;
+  --gilt: linear-gradient(140deg, #fff7b8, #de9b47 47%, #eec56f 75%, #af6b2e);
+  --red: linear-gradient(to right, #94060f, #f1272f 27%, #b50714 80%, #94000a);
+}
+.lid {
+  inset: -0.09em -0.035em auto;
+  --half: 0.535em;
+  height: 0.23em;
+  animation: lid-pop 0.55s 0.36s cubic-bezier(0.13, 0.45, 0.45, 1) forwards;
+}
+.carton {
+  animation: box-fall 0.51s 0.48s ease-in both;
+}
+.wrapping i {
+  background:
+    var(--red) no-repeat center/22% 100%,
+    radial-gradient(#fff6c666 1px, transparent 1.5px) left top/.098em 0.098em,
+    var(--gilt);
+  box-shadow:
+    inset 0 0 0 1px #fff5bf8c,
+    inset 0 0.075em 0.12em #83451961;
+}
+.carton i {
+  box-shadow:
+    inset 0 0 0 1px #fff4c468,
+    inset 0 0.18em 0.22em #82401799;
+}
+.wrapping .front {
+  transform: translateZ(var(--half));
+}
+.wrapping .right {
+  transform: rotateY(90deg) translateZ(var(--half));
+  --gilt: linear-gradient(134deg, #a75e26, #ebac58, #955622);
+  --red: linear-gradient(to right, #730013, #be0a20, #85000b);
+}
+.wrapping .back {
+  transform: rotateY(180deg) translateZ(var(--half));
+}
+.wrapping .left {
+  transform: rotateY(-90deg) translateZ(var(--half));
+}
+.wrapping .top,
+.wrapping .lining {
+  height: calc(2 * var(--half));
+  transform-origin: center top;
+  transform: translateZ(var(--half)) rotateX(-90deg);
+}
+.wrapping .top {
+  background:
+    var(--red) no-repeat center/22% 100%,
+    linear-gradient(#b60c17, #f44345, #910014) no-repeat center/100% 22%,
+    linear-gradient(130deg, #ffdb93, #f8e2aa);
+}
+.wrapping .lining {
+  top: 0.018em;
+  background: radial-gradient(ellipse, #fffce0, #ffed93 65%, #e29f54);
+  animation: discover 0.53s 0.31s ease-out both;
+}
+.silk {
+  position: absolute;
+  display: block;
+  height: auto;
+  width: 0.94em;
+  left: 0.065em;
+  top: -0.37em;
+  transform: rotateY(15deg) rotateX(-22deg) translateZ(0.04em);
+}
+@keyframes anticipate {
+  0% {
+    transform: translateY(0.21em) rotateX(-18deg) rotateY(-37deg);
+  }
+  60% {
+    transform: translateY(0.29em) rotateX(-14deg) rotateY(-22deg) rotateZ(-4deg);
+  }
+  100% {
+    transform: translateY(0.13em) rotateX(-18deg) rotateY(-26deg);
+  }
+}
+/* Fade the paper faces, keeping the containing solids in 3D until the end. */
+.carton i:not(.lining) {
+  animation: paper-fade 0.42s 0.54s both;
+}
+.lid i,
+.lid .silk {
+  animation: paper-fade 0.29s 0.59s both;
+}
+@keyframes paper-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes lid-pop {
+  0% {
+    transform: none;
+  }
+  55% {
+    transform: translate3d(0.51em, -0.62em, -0.1em) rotateZ(26deg) rotateY(20deg);
+  }
+  100% {
+    transform: translate3d(1.18em, -0.38em, -0.2em) rotateZ(65deg) rotateY(33deg);
+  }
+}
+@keyframes discover {
+  0% {
+    box-shadow: none;
+  }
+  43% {
+    box-shadow: 0 0 0.75em 0.36em #ffe390;
+    opacity: 1;
+  }
+  100% {
+    box-shadow: none;
+    opacity: 0;
+  }
+}
+@keyframes box-fall {
+  0% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(0.96em) rotateX(-16deg) scale(0.77);
+  }
+}
+@keyframes opened {
+  0%,
+  80% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+.reveal.first .keepsake {
+  animation:
+    unwrap 0.63s 0.45s cubic-bezier(0.15, 0.87, 0.23, 1.19) both,
+    float 4.2s 1.08s ease-in-out infinite;
+}
+.reveal.first .dust i {
+  animation-delay: calc(0.42s + var(--d));
+}
+.reveal.first .ribbon,
+.reveal.first h2,
+.reveal.first p,
+.reveal.first .primary {
+  animation: show-message 0.45s 0.41s ease-out both;
+}
+@keyframes show-message {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unbox {
+    display: none;
+  }
+}
